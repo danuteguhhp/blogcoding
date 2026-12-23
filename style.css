@@ -1,0 +1,30 @@
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2330;--muted:#5d6778;--line:#e1e5ec;--accent:#4f46e5;--code:#111827;--codetext:#e5e7eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f131a;--card:#171c26;--text:#e6e9ef;--muted:#99a3b5;--line:#2a3140;--accent:#8b85ff;--code:#0a0d13}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{position:fixed;inset:0 0 auto 0;height:56px;display:flex;gap:12px;align-items:center;padding:0 16px;background:var(--card);border-bottom:1px solid var(--line);z-index:3}
+.brand{font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+#cari{margin-left:auto;width:min(380px,55vw);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+#toggle{display:none;border:0;background:none;color:var(--text);font-size:22px}
+aside{position:fixed;top:56px;bottom:0;left:0;width:250px;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:12px;z-index:2}
+details{margin-bottom:4px}
+summary{cursor:pointer;font-weight:600;padding:6px}
+aside a{display:block;padding:4px 8px 4px 22px;color:var(--muted);text-decoration:none;border-radius:6px}
+aside a:hover,aside a.aktif{color:var(--accent);background:var(--bg)}
+main{margin-left:250px;padding:80px 24px 40px;max-width:1150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.card p{margin:0 0 10px;color:var(--muted)}
+.grid a{text-decoration:none;color:var(--text);margin:0}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:99px;color:#fff;margin-right:8px;vertical-align:middle}
+.mudah{background:#15803d}.sedang{background:#b45309}.susah{background:#b91c1c}
+.box{position:relative}
+pre{margin:0;background:var(--code);color:var(--codetext);padding:14px;border-radius:8px;overflow:auto;font-size:.85rem;tab-size:4}
+.salin{position:absolute;top:8px;right:8px;border:0;border-radius:6px;padding:4px 10px;background:var(--accent);color:#fff;cursor:pointer}
+@media (max-width:760px){
+  #toggle{display:block}.brand{display:none}
+  aside{transform:translateX(-100%);transition:.2s}
+  body.buka aside{transform:none}
+  main{margin-left:0;padding:72px 12px 30px}
+}
